@@ -3,22 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diario | Atelier del Sfumato</title>
-<meta name="description" content="ルネサンス回廊の日記帳。日付と短い言葉だけを置いていく静かなページ。">
+<title>Atelier del Sfumato | ルネサンス回廊</title>
+<meta name="description" content="ルネサンス美術と精神を巡る個人サイト。「モナ・リザ」の背景に宿る靄と黄金の光をテーマに。">
 <meta name="robots" content="noai, noimageai">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #ddcda3;
-    --paper-deep: #cbb98c;
-    --sfumato: #6f8778;
-    --sfumato-deep: #435048;
-    --gold: #a9814a;
-    --gold-soft: #c7a565;
-    --mist: #eee2c2;
-    --ink: #2a2418;
+    /* ---- Mona Lisa 背景由来のパレット（人物の黒ではなく、遠景の靄と金） ---- */
+    --paper: #ddcda3;        /* 経年ニスの淡いオークル。基調の紙色 */
+    --paper-deep: #cbb98c;   /* やや濃いオークル。段差用 */
+    --sfumato: #6f8778;      /* 遠景の靄がかった青緑 */
+    --sfumato-deep: #435048; /* 靄の奥、深い青緑 */
+    --gold: #a9814a;         /* 金彩、境界線・強調 */
+    --gold-soft: #c7a565;    /* 淡い金 */
+    --mist: #eee2c2;         /* 最も明るいハイライト、靄の光 */
+    --ink: #2a2418;          /* 温かみのある墨色。本文用 */
 
     --font-display: 'Cinzel', serif;
     --font-body: 'EB Garamond', serif;
@@ -26,6 +27,7 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   html { scroll-behavior: smooth; }
 
   body {
@@ -39,6 +41,7 @@
 
   a { color: inherit; text-decoration: none; }
 
+  /* ================= 靄のグラデーション区切り（サイト全体の署名要素） ================= */
   .sfumato-divider {
     height: 120px;
     width: 100%;
@@ -72,7 +75,11 @@
     color: var(--sfumato-deep);
   }
 
-  nav ul { list-style: none; display: flex; gap: 2.6em; }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.6em;
+  }
 
   nav a {
     font-family: var(--font-display);
@@ -98,95 +105,265 @@
   nav a:hover::after,
   nav a.current::after { width: 100%; }
 
-  /* ================= ページヘッダー ================= */
-  .page-hero {
+  /* ================= HERO：靄の帯で遠近を表現 ================= */
+  .hero {
     position: relative;
-    padding: 9em 6vw 5em;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
+    padding: 0 6vw;
+    overflow: hidden;
     background:
-      radial-gradient(ellipse 90% 60% at 50% 100%, var(--mist) 0%, transparent 70%),
-      linear-gradient(to bottom, var(--paper) 0%, var(--paper-deep) 55%, var(--sfumato) 100%);
+      radial-gradient(ellipse 90% 55% at 50% 100%, var(--mist) 0%, transparent 70%),
+      linear-gradient(to bottom,
+        var(--paper) 0%,
+        var(--paper-deep) 30%,
+        var(--sfumato) 62%,
+        var(--sfumato-deep) 100%);
   }
 
-  .page-hero .cap {
+  .hero::before,
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0;
+    height: 34vh;
+    filter: blur(40px);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .hero::before {
+    top: 12%;
+    background: radial-gradient(ellipse 70% 100% at 30% 50%, var(--paper-deep), transparent 75%);
+  }
+
+  .hero::after {
+    bottom: 6%;
+    background: radial-gradient(ellipse 80% 100% at 70% 50%, var(--sfumato-deep), transparent 75%);
+  }
+
+  .golden-spiral {
+    position: absolute;
+    top: 8%;
+    right: 4%;
+    width: min(38vw, 420px);
+    opacity: 0.34;
+    z-index: 1;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+  .eyebrow {
     font-family: var(--font-accent);
     font-style: italic;
     font-size: 19px;
     color: var(--sfumato-deep);
-    margin-bottom: 0.8em;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.4em;
   }
 
-  .page-hero h1 {
+  .hero h1 {
     font-family: var(--font-display);
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    letter-spacing: 0.14em;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
     font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    color: var(--ink);
+    text-shadow: 0 2px 22px rgba(238,226,194,0.7);
+  }
+
+  .hero h1 span {
+    display: block;
+    font-size: 0.42em;
+    letter-spacing: 0.42em;
+    color: var(--gold);
+    margin-top: 0.9em;
+  }
+
+  .hero p.lede {
+    margin-top: 2em;
+    font-size: 1.18rem;
+    color: var(--ink);
+    opacity: 0.86;
+    max-width: 46em;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--mist);
+    letter-spacing: 0.1em;
+  }
+
+  .scroll-cue .line {
+    width: 1px;
+    height: 44px;
+    background: linear-gradient(to bottom, var(--mist), transparent);
+    animation: drift 2.4s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%, 100% { transform: scaleY(1); opacity: 0.9; }
+    50% { transform: scaleY(0.6); opacity: 0.4; }
+  }
+
+  /* ================= 導入セクション ================= */
+  .intro {
+    position: relative;
+    background: var(--sfumato-deep);
+    color: var(--mist);
+    padding: 7em 6vw 6em;
+    text-align: center;
+  }
+
+  .intro .cap {
+    font-family: var(--font-display);
+    font-size: 13px;
+    letter-spacing: 0.35em;
+    color: var(--gold-soft);
+    margin-bottom: 1.4em;
+  }
+
+  .intro h2 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    max-width: 20em;
+    margin: 0 auto 0.9em;
+    line-height: 1.5;
+  }
+
+  .intro p {
+    max-width: 42em;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    color: var(--mist);
+    opacity: 0.85;
+  }
+
+  /* ================= 回廊（各ページへの導線） ================= */
+  .gallery-nav {
+    position: relative;
+    background: var(--paper);
+    padding: 6em 6vw 8em;
+  }
+
+  .gallery-nav .section-title {
+    text-align: center;
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1.3rem;
+    color: var(--sfumato-deep);
+    margin-bottom: 3em;
+  }
+
+  .frames {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.4em;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  .frame {
+    position: relative;
+    display: block;
+    background: var(--paper-deep);
+    border: 1px solid var(--gold);
+    padding: 2.6em 2em;
+    text-align: center;
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s ease, background 0.5s ease;
+  }
+
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(169,129,74,0.45);
+    pointer-events: none;
+  }
+
+  .frame .num {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 1em;
+  }
+
+  .frame h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    margin-bottom: 0.7em;
     color: var(--ink);
   }
 
-  .page-hero p.lede {
-    max-width: 34em;
-    margin: 1.4em auto 0;
-    font-size: 1.05rem;
+  .frame p {
+    font-size: 0.98rem;
+    color: var(--ink);
     opacity: 0.78;
   }
 
-  /* ================= 日記本体 ================= */
-  .diary {
+  .frame:hover {
+    transform: translateY(-6px);
+    background: var(--mist);
+    box-shadow: 0 22px 40px -18px rgba(67,80,72,0.45);
+  }
+
+  /* ================= 引用帯 ================= */
+  .quote-band {
     position: relative;
-    background: var(--sfumato-deep);
-    padding: 5em 6vw 7em;
-  }
-
-  .diary-list {
-    max-width: 760px;
-    margin: 0 auto;
-    border-top: 1px solid rgba(238,226,194,0.22);
-  }
-
-  .entry {
-    display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 2.4em;
-    padding: 2.6em 0;
-    border-bottom: 1px solid rgba(238,226,194,0.22);
-  }
-
-  .entry time {
-    font-family: var(--font-display);
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    color: var(--gold-soft);
-    line-height: 1.9;
-    padding-top: 0.2em;
-  }
-
-  .entry time .day {
-    display: block;
-    font-size: 2rem;
-    letter-spacing: 0.02em;
+    background: linear-gradient(120deg, var(--sfumato), var(--sfumato-deep));
     color: var(--mist);
+    padding: 6em 6vw;
+    text-align: center;
+  }
+
+  .quote-band blockquote {
     font-family: var(--font-accent);
     font-style: italic;
-    line-height: 1.1;
-    margin-bottom: 0.15em;
+    font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+    max-width: 30em;
+    margin: 0 auto;
+    line-height: 1.7;
   }
 
-  .entry p {
-    color: var(--mist);
-    font-size: 1.06rem;
-    opacity: 0.92;
-    line-height: 1.9;
-  }
-
-  @media (max-width: 600px) {
-    .entry { grid-template-columns: 1fr; gap: 0.6em; }
-    .entry time { display: flex; align-items: baseline; gap: 0.6em; }
-    .entry time .day { margin-bottom: 0; }
+  .quote-band cite {
+    display: block;
+    margin-top: 1.2em;
+    font-family: var(--font-display);
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold-soft);
   }
 
   /* ================= フッター ================= */
-  footer { background: var(--ink); color: var(--paper); padding: 5em 6vw 3em; }
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5em 6vw 3em;
+  }
 
   .footer-inner {
     max-width: 1180px;
@@ -204,11 +381,21 @@
     margin-bottom: 1.2em;
   }
 
-  footer p, footer li { font-size: 0.92rem; opacity: 0.8; line-height: 1.9; }
+  footer p, footer li {
+    font-size: 0.92rem;
+    opacity: 0.8;
+    line-height: 1.9;
+  }
+
   footer ul { list-style: none; }
   footer a:hover { color: var(--gold-soft); }
 
-  .contact-form { display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em; }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8em;
+    margin-top: 1em;
+  }
 
   .contact-form input,
   .contact-form textarea {
@@ -249,7 +436,9 @@
 
   @media (max-width: 860px) {
     nav ul { gap: 1.4em; }
+    .frames { grid-template-columns: 1fr; }
     .footer-inner { grid-template-columns: 1fr; }
+    .golden-spiral { display: none; }
   }
 </style>
 </head>
@@ -259,36 +448,75 @@
   <div class="brand">ATELIER&nbsp;DEL&nbsp;SFUMATO</div>
   <nav>
     <ul>
-      <li><a href="index.html">HOME</a></li>
-      <li><a href="blog.html" class="current">DIARIO</a></li>
+      <li><a href="index.html" class="current">HOME</a></li>
+      <li><a href="blog.html">DIARIO</a></li>
       <li><a href="gallery.html">GALLERIA</a></li>
       <li><a href="about.html">ABOUT</a></li>
     </ul>
   </nav>
 </header>
 
-<section class="page-hero">
-  <p class="cap">— diario —</p>
-  <h1>DIARIO</h1>
-  <p class="lede">日付と、短い言葉だけを置いていく場所。</p>
+<section class="hero">
+  <svg class="golden-spiral" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="150" y="150" width="250" height="250" stroke="#a9814a" stroke-width="0.6"/>
+    <rect x="150" y="150" width="154.5" height="154.5" stroke="#a9814a" stroke-width="0.6"/>
+    <rect x="150" y="209.5" width="95.5" height="95.5" stroke="#a9814a" stroke-width="0.6"/>
+    <rect x="186" y="209.5" width="59" height="59" stroke="#a9814a" stroke-width="0.6"/>
+    <path d="M400,150 A250,250 0 0,1 150,400" stroke="#a9814a" stroke-width="1"/>
+    <path d="M304.5,150 A154.5,154.5 0 0,1 150,304.5" stroke="#a9814a" stroke-width="1"/>
+    <path d="M245.5,209.5 A95.5,95.5 0 0,1 150,305" stroke="#a9814a" stroke-width="1"/>
+    <path d="M245,209.5 A59,59 0 0,1 186,268.5" stroke="#a9814a" stroke-width="1"/>
+  </svg>
+  <div class="hero-content">
+    <p class="eyebrow">— sfumato e proporzione aurea —</p>
+    <h1>靄の彼方、<br>光と黄金の回廊へ<span>RENAISSANCE&nbsp;NOTEBOOK</span></h1>
+    <p class="lede">
+      「モナ・リザ」の人物ではなく、その背後に広がる霞んだ青緑の山々と、経年したニスの黄金色。
+      ルネサンスの美術・思想・技法をめぐる、個人的な記録の部屋です。
+    </p>
+  </div>
+  <div class="scroll-cue"><span>scroll</span><span class="line"></span></div>
 </section>
 
 <div class="sfumato-divider"></div>
 
-<section class="diary">
-  <div class="diary-list">
+<section class="intro">
+  <p class="cap">Il Metodo</p>
+  <h2>輪郭を溶かすように、<br>言葉と絵をかさねていく。</h2>
+  <p>
+    レオナルドが描いた「スフマート（煙のように輪郭をぼかす技法）」を、このサイトの構成そのものに重ねました。
+    セクションとセクションの境界に線を引かず、色を靄のように溶け合わせています。
+    黄金比の矩形も、当時の画家たちが画面構成に用いた比例の名残です。
+  </p>
+</section>
 
-    <div class="entry">
-      <time><span class="day">20</span>AUG&nbsp;2026</time>
-      <p>blog.htmlを作った。日付とひとことだけの、静かなページにしたかった。</p>
-    </div>
-
-    <div class="entry">
-      <time><span class="day">—</span>—</time>
-      <p>ここに、日々の記録を書き足していきます。</p>
-    </div>
-
+<section class="gallery-nav">
+  <p class="section-title">この部屋にあるもの</p>
+  <div class="frames">
+    <a class="frame" href="blog.html">
+      <span class="num">I</span>
+      <h3>DIARIO</h3>
+      <p>日々の記録。日付と短い言葉だけを置いていく、静かな日記のページ。</p>
+    </a>
+    <a class="frame" href="gallery.html">
+      <span class="num">II</span>
+      <h3>GALLERIA</h3>
+      <p>描いたもの、集めたものを並べる小さな画廊。</p>
+    </a>
+    <a class="frame" href="about.html">
+      <span class="num">III</span>
+      <h3>ABOUT</h3>
+      <p>この部屋について、そして管理人について。</p>
+    </a>
   </div>
+</section>
+
+<section class="quote-band">
+  <blockquote>
+    "Chi poco pensa, molto erra."<br>
+    <span style="font-size:0.75em; opacity:0.85;">（考えることの少ない者は、多くを誤る）</span>
+  </blockquote>
+  <cite>LEONARDO&nbsp;DA&nbsp;VINCI</cite>
 </section>
 
 <footer>

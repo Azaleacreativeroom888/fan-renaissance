@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galleria | Atelier del Sfumato</title>
+<meta name="description" content="ルネサンス回廊の画廊。描いたもの、集めたものを額縁に入れて並べる場所。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ddcda3;
+    --paper-deep: #cbb98c;
+    --sfumato: #6f8778;
+    --sfumato-deep: #435048;
+    --gold: #a9814a;
+    --gold-soft: #c7a565;
+    --mist: #eee2c2;
+    --ink: #2a2418;
+
+    --font-display: 'Cinzel', serif;
+    --font-body: 'EB Garamond', serif;
+    --font-accent: 'Cormorant Garamond', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .sfumato-divider {
+    height: 120px;
+    width: 100%;
+    background: linear-gradient(to bottom, transparent, var(--sfumato) 55%, transparent);
+    filter: blur(28px);
+    opacity: 0.55;
+    margin-top: -80px;
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ================= ヘッダー / ナビ ================= */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(221,205,163,0.96), rgba(221,205,163,0.75) 70%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.28em;
+    font-weight: 600;
+    color: var(--sfumato-deep);
+  }
+
+  nav ul { list-style: none; display: flex; gap: 2.6em; }
+
+  nav a {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  nav a.current { color: var(--gold); }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  nav a:hover::after,
+  nav a.current::after { width: 100%; }
+
+  /* ================= ページヘッダー ================= */
+  .page-hero {
+    position: relative;
+    padding: 9em 6vw 5em;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 100%, var(--mist) 0%, transparent 70%),
+      linear-gradient(to bottom, var(--paper) 0%, var(--paper-deep) 55%, var(--sfumato) 100%);
+  }
+
+  .page-hero .cap {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--sfumato-deep);
+    margin-bottom: 0.8em;
+  }
+
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .page-hero p.lede {
+    max-width: 34em;
+    margin: 1.4em auto 0;
+    font-size: 1.05rem;
+    opacity: 0.78;
+  }
+
+  /* ================= 画廊 ================= */
+  .gallery {
+    position: relative;
+    background: var(--sfumato-deep);
+    padding: 5em 6vw 8em;
+  }
+
+  .gallery-grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.4em 2.6em;
+    align-items: end;
+  }
+
+  /* 額縁：二重の金線で絵画の額装を表現 */
+  .artwork {
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .frame {
+    position: relative;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold) 55%, #8a6a3a);
+    box-shadow: 0 24px 40px -20px rgba(0,0,0,0.55);
+    transition: transform 0.5s cubic-bezier(.2,.8,.2,1), box-shadow 0.5s ease;
+  }
+
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px solid rgba(238,226,194,0.55);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .canvas {
+    position: relative;
+    aspect-ratio: 1 / 1.272; /* 黄金比に近い縦長 */
+    overflow: hidden;
+    border: 6px solid var(--mist);
+    background: var(--paper-deep);
+  }
+
+  .canvas img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* 画像が入るまでの仮の絵：靄がかった風景 */
+  .canvas.placeholder::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 40% at 50% 100%, var(--mist), transparent 70%),
+      linear-gradient(to bottom, var(--paper) 0%, var(--paper-deep) 35%, var(--sfumato) 70%, var(--sfumato-deep) 100%);
+  }
+
+  .canvas.placeholder.v2::before {
+    background:
+      radial-gradient(ellipse 70% 50% at 30% 90%, var(--gold-soft), transparent 70%),
+      linear-gradient(to bottom, var(--mist) 0%, var(--sfumato) 60%, var(--sfumato-deep) 100%);
+  }
+
+  .canvas.placeholder.v3::before {
+    background:
+      radial-gradient(ellipse 90% 45% at 60% 100%, var(--paper), transparent 70%),
+      linear-gradient(to bottom, var(--sfumato-deep) 0%, var(--sfumato) 45%, var(--paper-deep) 100%);
+  }
+
+  .canvas.placeholder::after {
+    content: attr(data-no);
+    position: absolute;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 2.4rem;
+    color: var(--mist);
+    opacity: 0.8;
+  }
+
+  .artwork:hover .frame {
+    transform: translateY(-8px);
+    box-shadow: 0 32px 46px -18px rgba(0,0,0,0.6);
+  }
+
+  .plaque {
+    margin-top: 1.4em;
+    color: var(--mist);
+  }
+
+  .plaque h3 {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+
+  .plaque p {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1rem;
+    color: var(--gold-soft);
+    margin-top: 0.2em;
+  }
+
+  /* ================= ライトボックス ================= */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(42,36,24,0.92);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 4vw;
+    flex-direction: column;
+    gap: 1.4em;
+    cursor: zoom-out;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox .frame { width: min(80vw, 440px); }
+
+  .lightbox-caption {
+    text-align: center;
+    color: var(--mist);
+  }
+
+  .lightbox-caption h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.14em;
+    font-weight: 500;
+    font-size: 1.05rem;
+  }
+
+  .lightbox-caption p {
+    font-family: var(--font-accent);
+    font-style: italic;
+    color: var(--gold-soft);
+  }
+
+  .lightbox .close {
+    position: absolute;
+    top: 24px; right: 32px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold-soft);
+  }
+
+  /* ================= フッター ================= */
+  footer { background: var(--ink); color: var(--paper); padding: 5em 6vw 3em; }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 3em;
+  }
+
+  footer h4 {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--gold-soft);
+    margin-bottom: 1.2em;
+  }
+
+  footer p, footer li { font-size: 0.92rem; opacity: 0.8; line-height: 1.9; }
+  footer ul { list-style: none; }
+  footer a:hover { color: var(--gold-soft); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 0.8em; margin-top: 1em; }
+
+  .contact-form input,
+  .contact-form textarea {
+    background: transparent;
+    border: 1px solid rgba(221,205,163,0.35);
+    color: var(--paper);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0.7em 0.9em;
+  }
+
+  .contact-form textarea { resize: vertical; min-height: 80px; }
+
+  .contact-form button {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--gold-soft);
+    color: var(--gold-soft);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    padding: 0.8em 1.6em;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .contact-form button:hover { background: var(--gold-soft); color: var(--ink); }
+
+  .legal {
+    max-width: 1180px;
+    margin: 4em auto 0;
+    padding-top: 2em;
+    border-top: 1px solid rgba(221,205,163,0.2);
+    font-size: 0.78rem;
+    opacity: 0.6;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 860px) {
+    nav ul { gap: 1.4em; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 2.6em 1.6em; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 520px) {
+    .gallery-grid { grid-template-columns: 1fr; max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ATELIER&nbsp;DEL&nbsp;SFUMATO</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="blog.html">DIARIO</a></li>
+      <li><a href="gallery.html" class="current">GALLERIA</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <p class="cap">— galleria —</p>
+  <h1>GALLERIA</h1>
+  <p class="lede">描いたもの、集めたものを、額縁に入れて並べる小さな画廊。</p>
+</section>
+
+<div class="sfumato-divider"></div>
+
+<section class="gallery">
+  <div class="gallery-grid">
+
+    <!-- 作品の追加方法：.canvas の中の placeholder クラスと data-no を外し、<img src="..." alt="..."> を入れてください -->
+    <div class="artwork" data-title="作品 I" data-sub="2026">
+      <div class="frame"><div class="canvas placeholder" data-no="I"></div></div>
+      <div class="plaque"><h3>作品 I</h3><p>2026</p></div>
+    </div>
+
+    <div class="artwork" data-title="作品 II" data-sub="2026">
+      <div class="frame"><div class="canvas placeholder v2" data-no="II"></div></div>
+      <div class="plaque"><h3>作品 II</h3><p>2026</p></div>
+    </div>
+
+    <div class="artwork" data-title="作品 III" data-sub="2026">
+      <div class="frame"><div class="canvas placeholder v3" data-no="III"></div></div>
+      <div class="plaque"><h3>作品 III</h3><p>2026</p></div>
+    </div>
+
+    <div class="artwork" data-title="作品 IV" data-sub="2026">
+      <div class="frame"><div class="canvas placeholder v2" data-no="IV"></div></div>
+      <div class="plaque"><h3>作品 IV</h3><p>2026</p></div>
+    </div>
+
+    <div class="artwork" data-title="作品 V" data-sub="2026">
+      <div class="frame"><div class="canvas placeholder v3" data-no="V"></div></div>
+      <div class="plaque"><h3>作品 V</h3><p>2026</p></div>
+    </div>
+
+    <div class="artwork" data-title="作品 VI" data-sub="2026">
+      <div class="frame"><div class="canvas placeholder" data-no="VI"></div></div>
+      <div class="plaque"><h3>作品 VI</h3><p>2026</p></div>
+    </div>
+
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <span class="close">CLOSE ×</span>
+  <div class="frame"><div class="canvas" id="lb-canvas"></div></div>
+  <div class="lightbox-caption"><h3 id="lb-title"></h3><p id="lb-sub"></p></div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>ATELIER DEL SFUMATO</h4>
+      <p>
+        ルネサンス美術と精神を巡る個人サイトです。<br>
+        このサイトは Azalea Creative Room の一部として運営しています。
+      </p>
+      <p style="margin-top:1em;"><a href="https://azaleacreativeroom888.github.io" target="_blank" rel="noopener">→ Azalea Creative Room</a></p>
+    </div>
+    <div>
+      <h4>MENU</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Diario</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>CONTACT</h4>
+      <form class="contact-form" action="https://formspree.io/f/maqvpvoz" method="POST">
+        <input type="text" name="name" placeholder="お名前" required>
+        <input type="email" name="email" placeholder="メールアドレス" required>
+        <textarea name="message" placeholder="メッセージ" required></textarea>
+        <button type="submit">SEND</button>
+      </form>
+    </div>
+  </div>
+  <div class="legal">
+    <p>
+      本サイトの文章・画像・デザインは無断でのAI学習利用を禁止します。<br>
+      All text, images, and design on this site are protected. Use for AI training, machine learning datasets, or generative AI is strictly prohibited without prior written consent.
+    </p>
+    <p style="margin-top:0.8em;">&copy; Atelier del Sfumato / Azalea Creative Room. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var lb = document.getElementById('lightbox');
+    var lbCanvas = document.getElementById('lb-canvas');
+    var lbTitle = document.getElementById('lb-title');
+    var lbSub = document.getElementById('lb-sub');
+
+    document.querySelectorAll('.artwork').forEach(function (art) {
+      art.addEventListener('click', function () {
+        var src = art.querySelector('.canvas');
+        lbCanvas.className = src.className;
+        lbCanvas.setAttribute('data-no', src.getAttribute('data-no') || '');
+        lbCanvas.innerHTML = src.innerHTML;
+        lbTitle.textContent = art.getAttribute('data-title') || '';
+        lbSub.textContent = art.getAttribute('data-sub') || '';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+      });
+    });
+
+    function close() {
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden', 'true');
+    }
+    lb.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+</script>
+
+</body>
+</html>

@@ -244,6 +244,87 @@
     margin-top: 0.2em;
   }
 
+  /* ================= 特集ページへのリンクボックス ================= */
+  .feature-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1.6em;
+    max-width: 760px;
+    margin: 6em auto 0;
+    padding: 2em 2.2em;
+    border: 1px solid var(--gold);
+    background: rgba(238,226,194,0.06);
+    transition: transform 0.4s cubic-bezier(.2,.8,.2,1), background 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .feature-link::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(169,129,74,0.4);
+    pointer-events: none;
+  }
+
+  .feature-link:hover {
+    transform: translateY(-4px);
+    background: rgba(238,226,194,0.13);
+    box-shadow: 0 20px 34px -16px rgba(0,0,0,0.55);
+  }
+
+  .feature-icon {
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border: 1px solid rgba(199,165,101,0.5);
+    background: rgba(42,36,24,0.25);
+  }
+
+  .feature-text { flex: 1; min-width: 0; }
+
+  .feature-label {
+    display: block;
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 0.98rem;
+    color: var(--gold-soft);
+  }
+
+  .feature-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    color: var(--mist);
+    margin: 0.15em 0;
+  }
+
+  .feature-desc {
+    display: block;
+    font-size: 0.95rem;
+    color: var(--mist);
+    opacity: 0.78;
+    line-height: 1.7;
+  }
+
+  .feature-arrow {
+    font-family: var(--font-accent);
+    font-size: 1.9rem;
+    color: rgba(199,165,101,0.55);
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .feature-link:hover .feature-arrow { transform: translateX(5px); color: var(--gold-soft); }
+
+  @media (max-width: 520px) {
+    .feature-link { flex-direction: column; text-align: center; padding: 1.8em 1.4em; gap: 1em; }
+  }
+
   /* ================= ライトボックス ================= */
   .lightbox {
     position: fixed;
@@ -420,6 +501,16 @@
     </div>
 
   </div>
+
+  <a class="feature-link" href="report1.html">
+    <div class="feature-icon">🎨</div>
+    <div class="feature-text">
+      <span class="feature-label">— report I —</span>
+      <span class="feature-title">ルネサンスに関する人物</span>
+      <span class="feature-desc">画家・彫刻家・思想家など、ルネサンスを彩った人々の一覧ページ。</span>
+    </div>
+    <span class="feature-arrow">›</span>
+  </a>
 </section>
 
 <div class="lightbox" id="lightbox" aria-hidden="true">

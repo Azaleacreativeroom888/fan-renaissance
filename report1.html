@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ルネサンスに関する人物 | Atelier del Sfumato</title>
+<meta name="description" content="ルネサンスを彩った画家・彫刻家・思想家・科学者たちの一覧。名前、生没年、解説。">
+<meta name="robots" content="noai, noimageai">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ddcda3;
+    --paper-deep: #cbb98c;
+    --sfumato: #6f8778;
+    --sfumato-deep: #435048;
+    --gold: #a9814a;
+    --gold-soft: #c7a565;
+    --mist: #eee2c2;
+    --ink: #2a2418;
+
+    --font-display: 'Cinzel', serif;
+    --font-body: 'EB Garamond', serif;
+    --font-accent: 'Cormorant Garamond', serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .sfumato-divider {
+    height: 120px;
+    width: 100%;
+    background: linear-gradient(to bottom, transparent, var(--sfumato) 55%, transparent);
+    filter: blur(28px);
+    opacity: 0.55;
+    margin-top: -80px;
+    pointer-events: none;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ================= ヘッダー / ナビ ================= */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 22px 6vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(221,205,163,0.96), rgba(221,205,163,0.75) 70%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .brand {
+    font-family: var(--font-display);
+    font-size: 15px;
+    letter-spacing: 0.28em;
+    font-weight: 600;
+    color: var(--sfumato-deep);
+  }
+
+  nav ul { list-style: none; display: flex; gap: 2.6em; }
+
+  nav a {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    letter-spacing: 0.16em;
+    color: var(--ink);
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  nav a.current { color: var(--gold); }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0%;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  nav a:hover::after,
+  nav a.current::after { width: 100%; }
+
+  /* ================= ページヘッダー ================= */
+  .page-hero {
+    position: relative;
+    padding: 9em 6vw 5em;
+    text-align: center;
+    background:
+      radial-gradient(ellipse 90% 60% at 50% 100%, var(--mist) 0%, transparent 70%),
+      linear-gradient(to bottom, var(--paper) 0%, var(--paper-deep) 55%, var(--sfumato) 100%);
+  }
+
+  .page-hero .cap {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--sfumato-deep);
+    margin-bottom: 0.8em;
+  }
+
+  .page-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4.4vw, 3rem);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .page-hero p.lede {
+    max-width: 34em;
+    margin: 1.4em auto 0;
+    font-size: 1.05rem;
+    opacity: 0.78;
+  }
+
+  /* ================= 人物一覧 ================= */
+  .people {
+    position: relative;
+    background: var(--sfumato-deep);
+    padding: 4.5em 6vw 7em;
+    color: var(--mist);
+  }
+
+  .people-inner { max-width: 880px; margin: 0 auto; }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7em;
+    justify-content: center;
+    margin-bottom: 1.2em;
+  }
+
+  .filter-btn {
+    background: transparent;
+    border: 1px solid rgba(199,165,101,0.45);
+    color: var(--gold-soft);
+    font-family: var(--font-display);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    padding: 0.7em 1.3em;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+
+  .filter-btn:hover { border-color: var(--gold-soft); }
+
+  .filter-btn.active {
+    background: var(--gold-soft);
+    border-color: var(--gold-soft);
+    color: var(--ink);
+  }
+
+  .count {
+    text-align: center;
+    font-family: var(--font-accent);
+    font-style: italic;
+    color: var(--gold-soft);
+    margin-bottom: 2.6em;
+  }
+
+  .person-list { border-top: 1px solid rgba(238,226,194,0.22); }
+
+  .person {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 2.2em;
+    padding: 2.3em 0;
+    border-bottom: 1px solid rgba(238,226,194,0.22);
+  }
+
+  .person.hidden { display: none; }
+
+  .years {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--mist);
+    line-height: 1.5;
+    padding-top: 0.15em;
+  }
+
+  .years .dash {
+    display: block;
+    color: var(--gold-soft);
+    font-size: 0.9rem;
+    line-height: 1.1;
+    padding: 0.1em 0;
+  }
+
+  .person-name {
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--mist);
+    line-height: 1.5;
+  }
+
+  .person-orig {
+    display: block;
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    color: var(--gold-soft);
+    font-weight: 400;
+  }
+
+  .tag {
+    display: inline-block;
+    margin-top: 0.7em;
+    font-family: var(--font-display);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold-soft);
+    border: 1px solid rgba(199,165,101,0.4);
+    padding: 0.15em 0.9em;
+  }
+
+  .person-desc {
+    margin-top: 0.8em;
+    font-size: 1.02rem;
+    opacity: 0.9;
+    line-height: 1.95;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 3.4em;
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--gold-soft);
+    padding: 0.8em 1.6em;
+    border: 1px solid rgba(199,165,101,0.4);
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .back-link:hover { background: var(--gold-soft); color: var(--ink); }
+
+  /* ================= フッター ================= */
+  footer { background: var(--ink); color: var(--paper); padding: 5em 6vw 3em; }
+
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3em;
+  }
+
+  footer h4 {
+    font-family: var(--font-display);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--gold-soft);
+    margin-bottom: 1.2em;
+  }
+
+  footer p, footer li { font-size: 0.92rem; opacity: 0.8; line-height: 1.9; }
+  footer ul { list-style: none; }
+  footer a:hover { color: var(--gold-soft); }
+
+  .legal {
+    max-width: 1180px;
+    margin: 4em auto 0;
+    padding-top: 2em;
+    border-top: 1px solid rgba(221,205,163,0.2);
+    font-size: 0.78rem;
+    opacity: 0.6;
+    line-height: 1.9;
+  }
+
+  @media (max-width: 860px) {
+    nav ul { gap: 1.4em; }
+    .footer-inner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 640px) {
+    .person { grid-template-columns: 1fr; gap: 0.6em; }
+    .years { display: flex; align-items: baseline; gap: 0.5em; font-size: 1.1rem; }
+    .years .dash { display: inline; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">ATELIER&nbsp;DEL&nbsp;SFUMATO</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="blog.html">DIARIO</a></li>
+      <li><a href="gallery.html" class="current">GALLERIA</a></li>
+      <li><a href="about.html">ABOUT</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <p class="cap">— report I · i protagonisti —</p>
+  <h1>ルネサンスに関する人物</h1>
+  <p class="lede">ルネサンスを彩った画家・建築家・思想家・科学者たち。名前、生没年、解説の一覧です。</p>
+</section>
+
+<div class="sfumato-divider"></div>
+
+<section class="people">
+  <div class="people-inner">
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all">ALL</button>
+      <button class="filter-btn" data-filter="art">美術</button>
+      <button class="filter-btn" data-filter="arch">建築・理論</button>
+      <button class="filter-btn" data-filter="thought">思想・文学</button>
+      <button class="filter-btn" data-filter="science">科学・技術</button>
+      <button class="filter-btn" data-filter="power">政治・パトロン</button>
+    </div>
+    <p class="count" id="count"></p>
+
+    <!-- 人物を追加するときは .person ブロックをコピーしてください（data-cat は art / arch / thought / science / power） -->
+    <div class="person-list" id="list">
+
+      <div class="person" data-cat="thought">
+        <div class="years">1304<span class="dash">—</span>1374</div>
+        <div>
+          <h2 class="person-name">フランチェスコ・ペトラルカ<span class="person-orig">Francesco Petrarca</span></h2>
+          <span class="tag">思想・文学</span>
+          <p class="person-desc">イタリアの詩人・学者。古代ローマの文献を熱心に探し集めて研究し、「人文主義（ユマニスム）の父」と呼ばれる。恋愛詩集『カンツォニエーレ』でも知られ、ルネサンスの先駆けとなった。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="arch">
+        <div class="years">1377<span class="dash">—</span>1446</div>
+        <div>
+          <h2 class="person-name">フィリッポ・ブルネレスキ<span class="person-orig">Filippo Brunelleschi</span></h2>
+          <span class="tag">建築・理論</span>
+          <p class="person-desc">フィレンツェの建築家。サンタ・マリア・デル・フィオーレ大聖堂の巨大なドームを完成させ、初期ルネサンス建築の幕を開けた。線遠近法の確立にも関わったとされる。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1386頃<span class="dash">—</span>1466</div>
+        <div>
+          <h2 class="person-name">ドナテッロ<span class="person-orig">Donatello</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">初期ルネサンスを代表するフィレンツェの彫刻家。青銅の「ダビデ像」は、古代以来はじめての自立した裸体像といわれる。人物の感情や動きを写実的に表現した。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1390頃<span class="dash">—</span>1441</div>
+        <div>
+          <h2 class="person-name">ヤン・ファン・エイク<span class="person-orig">Jan van Eyck</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">初期フランドル（ネーデルラント）の画家。油彩技法を高度に発展させ、細部まで緻密に描き込んだ。代表作に「アルノルフィーニ夫妻像」「ヘントの祭壇画」がある。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="science">
+        <div class="years">1400頃<span class="dash">—</span>1468</div>
+        <div>
+          <h2 class="person-name">ヨハネス・グーテンベルク<span class="person-orig">Johannes Gutenberg</span></h2>
+          <span class="tag">科学・技術</span>
+          <p class="person-desc">ドイツ・マインツの金属細工師。活版印刷術を実用化し、『42行聖書』を印刷した。書物が安く大量に作れるようになり、ルネサンスの思想や宗教改革の広がりを支えた。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="arch">
+        <div class="years">1404<span class="dash">—</span>1472</div>
+        <div>
+          <h2 class="person-name">レオン・バッティスタ・アルベルティ<span class="person-orig">Leon Battista Alberti</span></h2>
+          <span class="tag">建築・理論</span>
+          <p class="person-desc">建築家・理論家・人文主義者。『絵画論』で遠近法を理論として体系化し、『建築論』で古代建築の原理を論じた。複数の分野に通じる「万能人」の先駆けとされる。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1445頃<span class="dash">—</span>1510</div>
+        <div>
+          <h2 class="person-name">サンドロ・ボッティチェッリ<span class="person-orig">Sandro Botticelli</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">フィレンツェの画家。メディチ家の庇護を受け、流れるような線と優美な人物表現で「ヴィーナスの誕生」「春（プリマヴェーラ）」などの神話画を描いた。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="power">
+        <div class="years">1449<span class="dash">—</span>1492</div>
+        <div>
+          <h2 class="person-name">ロレンツォ・デ・メディチ<span class="person-orig">Lorenzo de' Medici</span></h2>
+          <span class="tag">政治・パトロン</span>
+          <p class="person-desc">フィレンツェの事実上の支配者で「豪華王」と呼ばれた。ボッティチェッリや若きミケランジェロら芸術家・学者を庇護し、フィレンツェを文化の中心に押し上げた。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1452<span class="dash">—</span>1519</div>
+        <div>
+          <h2 class="person-name">レオナルド・ダ・ヴィンチ<span class="person-orig">Leonardo da Vinci</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">画家・科学者・技術者。「モナ・リザ」「最後の晩餐」で知られ、輪郭をぼかして描くスフマート技法を駆使した。解剖学・飛行機械・水力学の手稿も多く残した「万能人」の代表。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="thought">
+        <div class="years">1463<span class="dash">—</span>1494</div>
+        <div>
+          <h2 class="person-name">ピコ・デッラ・ミランドラ<span class="person-orig">Giovanni Pico della Mirandola</span></h2>
+          <span class="tag">思想・文学</span>
+          <p class="person-desc">イタリアの人文主義者。『人間の尊厳についての演説』で、人間は自らの自由意志で自分のあり方を選べる存在だと説き、ルネサンスの人間観を象徴する文章とされる。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="thought">
+        <div class="years">1466頃<span class="dash">—</span>1536</div>
+        <div>
+          <h2 class="person-name">デジデリウス・エラスムス<span class="person-orig">Desiderius Erasmus</span></h2>
+          <span class="tag">思想・文学</span>
+          <p class="person-desc">ネーデルラント出身の人文主義者。『愚神礼讃』で聖職者や社会の腐敗を風刺し、ギリシア語の新約聖書を校訂・刊行した。宗教改革の先駆けにもなったが、ルターとは距離を置いた。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="power">
+        <div class="years">1469<span class="dash">—</span>1527</div>
+        <div>
+          <h2 class="person-name">ニッコロ・マキャヴェリ<span class="person-orig">Niccolò Machiavelli</span></h2>
+          <span class="tag">政治・パトロン</span>
+          <p class="person-desc">フィレンツェ共和国の外交官・政治思想家。『君主論』で、道徳や宗教から切り離して現実の政治を分析し、近代政治学の出発点のひとつとされる。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1471<span class="dash">—</span>1528</div>
+        <div>
+          <h2 class="person-name">アルブレヒト・デューラー<span class="person-orig">Albrecht Dürer</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">ドイツ・ニュルンベルクの画家・版画家。イタリアで学んだ遠近法や人体比例の理論を北ヨーロッパへ伝えた。版画「メランコリアI」「騎士と死と悪魔」が名高い。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="science">
+        <div class="years">1473<span class="dash">—</span>1543</div>
+        <div>
+          <h2 class="person-name">ニコラウス・コペルニクス<span class="person-orig">Nicolaus Copernicus</span></h2>
+          <span class="tag">科学・技術</span>
+          <p class="person-desc">ポーランドの天文学者。太陽を中心に地球が回るとする地動説を『天球の回転について』で唱え、宇宙観を根本から変える「コペルニクス的転回」のきっかけをつくった。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1475<span class="dash">—</span>1564</div>
+        <div>
+          <h2 class="person-name">ミケランジェロ・ブオナローティ<span class="person-orig">Michelangelo Buonarroti</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">彫刻家・画家・建築家。「ダビデ像」「ピエタ」、システィーナ礼拝堂の天井画と「最後の審判」を制作し、サン・ピエトロ大聖堂のドーム設計にも携わった。盛期ルネサンスの巨匠。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="thought">
+        <div class="years">1478<span class="dash">—</span>1535</div>
+        <div>
+          <h2 class="person-name">トマス・モア<span class="person-orig">Thomas More</span></h2>
+          <span class="tag">思想・文学</span>
+          <p class="person-desc">イギリスの人文主義者・政治家。理想社会を描いた『ユートピア』を著した。国王ヘンリー8世の離婚と首長令に反対して処刑された。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1483<span class="dash">—</span>1520</div>
+        <div>
+          <h2 class="person-name">ラファエロ・サンティ<span class="person-orig">Raffaello Sanzio</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">調和のとれた構図と穏やかな聖母子像で愛された画家。バチカン宮殿の壁画「アテネの学堂」が代表作。37歳の若さで亡くなった。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="art">
+        <div class="years">1488/90頃<span class="dash">—</span>1576</div>
+        <div>
+          <h2 class="person-name">ティツィアーノ・ヴェチェッリオ<span class="person-orig">Tiziano Vecellio</span></h2>
+          <span class="tag">美術</span>
+          <p class="person-desc">ヴェネツィア派を代表する画家。豊かで温かみのある色彩と大胆な筆づかいで、「ウルビーノのヴィーナス」などを描いた。神聖ローマ皇帝カール5世ら多くの君主の肖像も手がけた。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="arch">
+        <div class="years">1511<span class="dash">—</span>1574</div>
+        <div>
+          <h2 class="person-name">ジョルジョ・ヴァザーリ<span class="person-orig">Giorgio Vasari</span></h2>
+          <span class="tag">建築・理論</span>
+          <p class="person-desc">画家・建築家で、『画家・彫刻家・建築家列伝』の著者。同時代の芸術家の伝記をまとめ、美術が「再生（リナシタ）」したという見方を示して、ルネサンスという概念の源流となった。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="science">
+        <div class="years">1514<span class="dash">—</span>1564</div>
+        <div>
+          <h2 class="person-name">アンドレアス・ヴェサリウス<span class="person-orig">Andreas Vesalius</span></h2>
+          <span class="tag">科学・技術</span>
+          <p class="person-desc">ブリュッセル出身の解剖学者。自ら人体解剖を行い、精密な図版入りの『人体の構造について（ファブリカ）』を刊行して、古代の解剖学説の誤りを正した。近代解剖学の祖。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="science">
+        <div class="years">1564<span class="dash">—</span>1642</div>
+        <div>
+          <h2 class="person-name">ガリレオ・ガリレイ<span class="person-orig">Galileo Galilei</span></h2>
+          <span class="tag">科学・技術</span>
+          <p class="person-desc">イタリアの物理学者・天文学者。望遠鏡で木星の衛星や月の山を観測し、地動説を支持した。実験と数学による研究で近代科学の基礎を築き、宗教裁判にかけられた。</p>
+        </div>
+      </div>
+
+      <div class="person" data-cat="thought">
+        <div class="years">1564<span class="dash">—</span>1616</div>
+        <div>
+          <h2 class="person-name">ウィリアム・シェイクスピア<span class="person-orig">William Shakespeare</span></h2>
+          <span class="tag">思想・文学</span>
+          <p class="person-desc">イギリス・ルネサンスを代表する劇作家・詩人。『ハムレット』『ロミオとジュリエット』『マクベス』など、人間の感情や葛藤を描いた戯曲を数多く残した。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <a class="back-link" href="gallery.html">← GALLERIAに戻る</a>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>ATELIER DEL SFUMATO</h4>
+      <p>
+        ルネサンス美術と精神を巡る個人サイトです。<br>
+        このサイトは Azalea Creative Room の一部として運営しています。
+      </p>
+      <p style="margin-top:1em;"><a href="https://azaleacreativeroom888.github.io" target="_blank" rel="noopener">→ Azalea Creative Room</a></p>
+    </div>
+    <div>
+      <h4>MENU</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="blog.html">Diario</a></li>
+        <li><a href="gallery.html">Galleria</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <p>
+      当サイトに掲載されている画像・文章・作品について、AI学習への利用、トレース（トレパク）、無断転載、二次利用を禁止します。<br>
+      Please refrain from using any images, text, or works on this website for AI training, tracing, unauthorized reproduction, redistribution, or secondary use.
+    </p>
+    <p style="margin-top:0.8em;">&copy; Atelier del Sfumato / Azalea Creative Room. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.filter-btn');
+    var people = document.querySelectorAll('.person');
+    var count = document.getElementById('count');
+
+    function apply(filter) {
+      var shown = 0;
+      people.forEach(function (p) {
+        var match = filter === 'all' || p.getAttribute('data-cat') === filter;
+        p.classList.toggle('hidden', !match);
+        if (match) shown++;
+      });
+      count.textContent = shown + ' 人';
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        apply(btn.getAttribute('data-filter'));
+      });
+    });
+
+    apply('all');
+  })();
+</script>
+
+</body>
+</html>
